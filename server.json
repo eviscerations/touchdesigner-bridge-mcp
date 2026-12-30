@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.eviscerations/touchdesigner-bridge-mcp",
+  "title": "TouchDesigner Bridge",
+  "description": "TouchDesigner MCP server with 544 tools. Drives TouchDesigner from Claude Desktop.",
+  "repository": {
+    "url": "https://github.com/eviscerations/touchdesigner-bridge-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://shashin.studio/touchdesigner-bridge/",
+  "version": "0.1.0"
+}
