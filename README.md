@@ -2,6 +2,10 @@
 
 **Drive TouchDesigner from an AI chat — a security-first, *data-only* control surface for building projection-mapping content, with no arbitrary-code path.**
 
+[Website](https://shashin.studio/touchdesigner-bridge/) · [Quickstart](#quickstart) · [How-to](docs/HOWTO.md) · [All 544 tools](#available-tools) · [日本語](README.ja.md)
+
+![A mansion facade lit with a projection-mapping render inside a TouchDesigner network](docs/images/touchdesigner.jpg)
+
 A Windows-native MCP ([Model Context Protocol](https://modelcontextprotocol.io)) server that lets an AI
 chat client build [TouchDesigner](https://derivative.ca) operator networks — through a fixed catalog of
 **typed, schema-validated tools with no `execute_python`-style path**. The assistant assembles and tunes the
@@ -43,6 +47,8 @@ Three moves to a working setup (full detail in Steps 1–5):
 
 > **Fast path:** `python scripts/setup.py` builds the gateway and prints your filled-in Claude Desktop
 > config **and** your Textport arm command with real paths for this machine.
+
+<img src="docs/images/console.png" alt="The bridge&#x27;s window on its Settings page: port, token, Auto-arm switch, minimum action interval and the Textport arm line with a copy button" width="640">
 
 ---
 
@@ -181,6 +187,9 @@ See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
+<details markdown="1">
+<summary><b>Open Steps 1–5</b></summary>
+
 ## Step 1 — Get the gateway
 
 **Prefer no coding?** Download the prebuilt `touchdesigner-bridge-mcp.exe` from Releases and skip straight to
@@ -305,6 +314,8 @@ bridge with `op('/mcp_bridge').destroy()`. To make arming persistent per project
 If both return, you are wired. See [docs/INSTALL.md](docs/INSTALL.md) for the full walkthrough, including
 enabling the code lanes and troubleshooting.
 
+</details>
+
 ---
 
 ## Available tools
@@ -316,7 +327,8 @@ live in-session (`optype=<name>`).
 
 Every operator tool creates and configures one operator type in a single call, and also accepts four reserved placement args: `op_name`, `parent_path` (default `/`), `pos_x`, `pos_y`. The tables below are the exact current catalog, generated from `reference/catalog.json`.
 
-### TOP — image / texture (GPU raster)  (106)
+<details markdown="1">
+<summary><b>TOP — image / texture (GPU raster)</b> (106)</summary>
 
 | Tool | Parameters | Description |
 |---|---:|---|
@@ -427,7 +439,10 @@ Every operator tool creates and configures one operator type in a single call, a
 | `viosoTOP` | 21 | Applies a VIOSO projection warp-and-blend calibration for multi-projector alignment. |
 | `webrenderTOP` | 34 | Renders a web page or URL into an image using an embedded browser. |
 
-### CHOP — channels / signals / timing  (137)
+</details>
+
+<details markdown="1">
+<summary><b>CHOP — channels / signals / timing</b> (137)</summary>
 
 | Tool | Parameters | Description |
 |---|---:|---|
@@ -569,7 +584,10 @@ Every operator tool creates and configures one operator type in a single call, a
 | `trimCHOP` | 16 | Trims channels to a start and end time. |
 | `waveCHOP` | 30 | Generates periodic waveforms defined by shape and period; its expression-carrying parameter is withheld from this data-only surface. |
 
-### SOP — geometry (surfaces)  (79)
+</details>
+
+<details markdown="1">
+<summary><b>SOP — geometry (surfaces)</b> (79)</summary>
 
 | Tool | Parameters | Description |
 |---|---:|---|
@@ -653,7 +671,10 @@ Every operator tool creates and configures one operator type in a single call, a
 | `textSOP` | 30 | Creates 3D text geometry from a font and string. |
 | `transformSOP` | 27 | Translates, rotates, and scales geometry. |
 
-### COMP — components / 3D / containers  (30)
+</details>
+
+<details markdown="1">
+<summary><b>COMP — components / 3D / containers</b> (30)</summary>
 
 | Tool | Parameters | Description |
 |---|---:|---|
@@ -688,7 +709,10 @@ Every operator tool creates and configures one operator type in a single call, a
 | `usdCOMP` | 158 | Imports a Universal Scene Description (USD) scene. |
 | `windowCOMP` | 53 | Defines an output window or fullscreen display on a chosen monitor. |
 
-### MAT — materials / shading  (10)
+</details>
+
+<details markdown="1">
+<summary><b>MAT — materials / shading</b> (10)</summary>
 
 | Tool | Parameters | Description |
 |---|---:|---|
@@ -703,7 +727,10 @@ Every operator tool creates and configures one operator type in a single call, a
 | `phongMAT` | 213 | A classic Phong-shaded material with diffuse, specular, and emission; its GLSL multi-texture expression parameter is withheld from this data-only surface. |
 | `pointspriteMAT` | 55 | Renders points as camera-facing textured sprites. |
 
-### DAT — data / tables / references  (51)
+</details>
+
+<details markdown="1">
+<summary><b>DAT — data / tables / references</b> (51)</summary>
 
 | Tool | Parameters | Description |
 |---|---:|---|
@@ -759,7 +786,10 @@ Every operator tool creates and configures one operator type in a single call, a
 | `websocketDAT` | 16 | A WebSocket client or server for bidirectional messaging. |
 | `xmlDAT` | 23 | Parses XML or HTML into a navigable table. |
 
-### POP — points / particles (GPU)  (96)
+</details>
+
+<details markdown="1">
+<summary><b>POP — points / particles (GPU)</b> (96)</summary>
 
 | Tool | Parameters | Description |
 |---|---:|---|
@@ -860,7 +890,10 @@ Every operator tool creates and configures one operator type in a single call, a
 | `tubePOP` | 24 | Generates points arranged as a tube. |
 | `twistPOP` | 19 | Applies twist, bend, or taper deformations to points. |
 
-### Utility tools — the data plane, drive layer, and control plane (35)
+</details>
+
+<details markdown="1">
+<summary><b>Utility tools — the data plane, drive layer, and control plane</b> (35)</summary>
 
 - **Read the scene:** `scene_info`, `read_network`, `find_errors`, `inspect`, `top_info`, `probe_optype`,
   `mem`.
@@ -879,6 +912,8 @@ Every operator tool creates and configures one operator type in a single call, a
 - **Device control (default-off, consent-gated):** `device_send` — sends a command to a projector over the
   closed PJLink Class-1 allowlist; off unless a human explicitly enables `allow_device_control`.
 - **Maintenance:** `dev_reload`.
+
+</details>
 
 ---
 
@@ -1032,6 +1067,9 @@ A few TouchDesigner-specific traps the recipes encode:
 
 ## Configuration
 
+<details markdown="1">
+<summary><b>Settings and environment variables</b></summary>
+
 Most configuration happens in the GUI and is written to `~/.touchdesigner-bridge-mcp/arm.json`, the single
 file both processes read fresh per call. Only the MCP client config needs environment variables.
 
@@ -1047,6 +1085,8 @@ file both processes read fresh per call. Only the MCP client config needs enviro
 
 A bare re-arm **preserves** the consent flags and working directory — it never silently resets the jail or
 flips a lane.
+
+</details>
 
 ---
 
@@ -1140,6 +1180,9 @@ use is covered by [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 
 ## Development & tests
 
+<details markdown="1">
+<summary><b>How it is tested</b></summary>
+
 The executor tests need **no** TouchDesigner license — they run against a fake TD scene
 (`td_executor/tests/_tdmock.py`) — so the security invariants are provable on any machine. Run all four
 checks before opening a change:
@@ -1167,6 +1210,8 @@ python scripts/gen_integrity_manifest.py --check    # CI mode: nonzero if stale
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full build / test / arm loop and the reload lifecycles.
+
+</details>
 
 ---
 

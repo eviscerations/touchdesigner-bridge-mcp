@@ -2,6 +2,10 @@
 
 **AIチャットからTouchDesignerを操作 — プロジェクションマッピングコンテンツを構築するための、セキュリティ最優先の*データ専用*コントロールサーフェスであり、任意コードの経路は一切ありません。**
 
+[ウェブサイト](https://shashin.studio/ja/touchdesigner-bridge/) · [Quickstart](#quickstart) · [使い方](docs/HOWTO.ja.md) · [全544ツール](#利用可能なツール) · [English](README.md)
+
+![TouchDesignerのネットワーク内に表示された、プロジェクションマッピング用にレンダリングした邸宅のファサード](docs/images/touchdesigner.jpg)
+
 AIチャットクライアントが[TouchDesigner](https://derivative.ca)のオペレーターネットワークを構築できるようにする、WindowsネイティブのMCP（[Model Context Protocol](https://modelcontextprotocol.io)）サーバーです。構築は、**`execute_python`スタイルの経路を持たない、型付き・スキーマ検証済みツール**の固定カタログを通じて行われます。アシスタントは、物理サーフェスへ投影するマッピング済み映像を生み出すオペレーターグラフ（TOP、CHOP、SOP、COMP、MAT、DAT、POP）を組み立てて調整します。そしてクックやレンダリングを実行し、ブリッジをいつアームするかを決めるのは、マシンの前にいる**あなた自身**です。本プロジェクトはただ1つの仕事のために作られています。**建物の外壁サーフェスへのプロジェクションマッピングコンテンツ**です — 3Dファサードレンダリングと生成テクスチャFXから、セクションごとの振り付け、プロジェクターのキーストーン／エッジブレンド、DMX／ショーコントロール、そしてメディアサーバー（Pixera / disguise）へのワイヤー接続のみの受け渡しまで。TouchDesignerとお使いのAIクライアントと並んで動作する1つのバイナリ、それとTouchDesignerに貼り付ける1行、それがインストールのすべてです。
 
 > **ステータス:** **v0.1.0** — Rust製MCPゲートウェイとTouchDesigner内Pythonエグゼキューターで構成され、作者のHoudiniブリッジをモデルにしています。**対象:** ライセンス取得済みのTouchDesignerインストール、ビルド**2023.11k+**または**2025.30k+**。パイプラインは**AMD優先**です — NVIDIA/CUDA専用オペレーターは、対象ハードウェアでテストできないため意図的に対象範囲外としています。Windows優先です。
@@ -22,6 +26,8 @@ AIチャットクライアントが[TouchDesigner](https://derivative.ca)のオ�
 
 > **近道:** `python scripts/setup.py`はゲートウェイをビルドし、入力済みのClaude Desktop設定**と**、このマシンの実パスを埋め込んだTextportアームコマンドを表示します。
 
+<img src="docs/images/console.png" alt="ブリッジのウィンドウの設定ページ。ポート、トークン、自動アームのスイッチ、最小アクション間隔、コピーボタン付きのTextport用アーム行が並ぶ" width="640">
+
 ---
 
 ## なぜ他と違うのか
@@ -32,7 +38,7 @@ AIチャットクライアントが[TouchDesigner](https://derivative.ca)のオ�
 - **オペレーターごとに1つの作成・設定ツール。** すべてのTouchDesignerオペレータータイプは、それ自身の型付きツール（例: `blurTOP`、`noiseCHOP`、`gridSOP`）を持ち、ノードを作成してそのパラメータを1回の呼び出しで設定します。範囲はクランプされ、メニューパラメータはそのトークンセットに固定され、ファイルパスは何かが書き込まれる前に作業ディレクトリに制限されます。値のみ — 式やコードは決して受け付けません。
 - **重い処理を実行するのはあなた。** ブリッジはレンダリング、録画、ネットワーク送信のグラフを構築して配線します。出力は設計上**ワイヤー接続のみ**です — エクスポートオペは`record`/`active`が**オフ**のまま残され、それを実行するのはあなた（またはあなたのメディアサーバー）です。アシスタントが自らレンダリング、ファイルベイク、ライブ送信を起動することはありません。
 - **1つの作業ディレクトリ。** すべてのファイルの読み書きは、あなたが選んだ単一のプロジェクトフォルダに`realpath`で制限されます。その外にあるものは、シンボリックリンクやジャンクション経由でも一切到達できません。
-- **検証済みのコードレーンは、抜け道ではなく例外。** コードを許す唯一の経路は、2つの狭い、**デフォルトで無効**の、同意ゲート付きレーン（GPUサンドボックス化されたGLSLレーンと、実験的なパラメータ式レーン）だけです。それぞれ、いかなる書き込みの*前にも*検証され、人間が明示的に有効化しない限りオフです。AIが自身のレーンを有効化することはできません。[セキュリティ](#security)を参照してください。
+- **検証済みのコードレーンは、抜け道ではなく例外。** コードを許す唯一の経路は、2つの狭い、**デフォルトで無効**の、同意ゲート付きレーン（GPUサンドボックス化されたGLSLレーンと、実験的なパラメータ式レーン）だけです。それぞれ、いかなる書き込みの*前にも*検証され、人間が明示的に有効化しない限りオフです。AIが自身のレーンを有効化することはできません。[セキュリティ](#セキュリティ)を参照してください。
 
 ---
 
@@ -101,6 +107,9 @@ TouchDesignerは奥深く、大半の人がつまずくのは空のネットワ�
 5. **Windows** — 主要プラットフォームです。対象パイプラインは**AMD優先**です。NVIDIA/CUDA専用オペレーターは意図的に対象範囲外です。
 
 ---
+
+<details markdown="1">
+<summary><b>ステップ1〜5を開く</b></summary>
 
 ## ステップ1 — ゲートウェイを入手
 
@@ -200,6 +209,8 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 
 両方とも返ってくれば、配線は完了です。コードレーンの有効化やトラブルシューティングを含む完全なウォークスルーは[docs/INSTALL.md](docs/INSTALL.md)を参照してください。
 
+</details>
+
 ---
 
 ## 利用可能なツール
@@ -208,7 +219,8 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 
 すべてのオペレーターツールは、1回の呼び出しで1つのオペレータータイプを作成・設定し、加えて4つの予約された配置引数（`op_name`、`parent_path`（デフォルト`/`）、`pos_x`、`pos_y`）を受け付けます。以下の表は、`reference/catalog.json`から生成した、正確な現行カタログです。
 
-### TOP — 画像／テクスチャ（GPUラスター）  (106)
+<details markdown="1">
+<summary><b>TOP — 画像／テクスチャ（GPUラスター）</b>（106）</summary>
 
 | ツール | パラメータ数 | 説明 |
 |---|---:|---|
@@ -319,7 +331,10 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 | `viosoTOP` | 21 | マルチプロジェクター整列向けに、VIOSOのプロジェクションワープ＆ブレンドキャリブレーションを適用します。 |
 | `webrenderTOP` | 34 | 組み込みブラウザを使って、WebページやURLを画像へレンダリングします。 |
 
-### CHOP — チャンネル／信号／タイミング  (137)
+</details>
+
+<details markdown="1">
+<summary><b>CHOP — チャンネル／信号／タイミング</b>（137）</summary>
 
 | ツール | パラメータ数 | 説明 |
 |---|---:|---|
@@ -461,7 +476,10 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 | `trimCHOP` | 16 | チャンネルを開始時刻と終了時刻へトリムします。 |
 | `waveCHOP` | 30 | 形状と周期で定義される周期波形を生成します。式を運ぶパラメータは、このデータ専用サーフェスからは差し止められます。 |
 
-### SOP — ジオメトリ（サーフェス）  (79)
+</details>
+
+<details markdown="1">
+<summary><b>SOP — ジオメトリ（サーフェス）</b>（79）</summary>
 
 | ツール | パラメータ数 | 説明 |
 |---|---:|---|
@@ -545,7 +563,10 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 | `textSOP` | 30 | フォントと文字列から、3Dテキストジオメトリを作成します。 |
 | `transformSOP` | 27 | ジオメトリを平行移動・回転・スケールします。 |
 
-### COMP — コンポーネント／3D／コンテナ  (30)
+</details>
+
+<details markdown="1">
+<summary><b>COMP — コンポーネント／3D／コンテナ</b>（30）</summary>
 
 | ツール | パラメータ数 | 説明 |
 |---|---:|---|
@@ -580,7 +601,10 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 | `usdCOMP` | 158 | Universal Scene Description（USD）シーンをインポートします。 |
 | `windowCOMP` | 53 | 選んだモニター上の出力ウィンドウまたはフルスクリーン表示を定義します。 |
 
-### MAT — マテリアル／シェーディング  (10)
+</details>
+
+<details markdown="1">
+<summary><b>MAT — マテリアル／シェーディング</b>（10）</summary>
 
 | ツール | パラメータ数 | 説明 |
 |---|---:|---|
@@ -595,7 +619,10 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 | `phongMAT` | 213 | ディフューズ、スペキュラー、エミッションを備えた古典的なPhongシェーディングのマテリアルです。GLSLマルチテクスチャの式パラメータは、このデータ専用サーフェスからは差し止められます。 |
 | `pointspriteMAT` | 55 | 点を、カメラに正対するテクスチャ付きスプライトとしてレンダリングします。 |
 
-### DAT — データ／テーブル／参照  (51)
+</details>
+
+<details markdown="1">
+<summary><b>DAT — データ／テーブル／参照</b>（51）</summary>
 
 | ツール | パラメータ数 | 説明 |
 |---|---:|---|
@@ -651,7 +678,10 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 | `websocketDAT` | 16 | 双方向メッセージング用のWebSocketクライアントまたはサーバーです。 |
 | `xmlDAT` | 23 | XMLまたはHTMLを、ナビゲート可能なテーブルへ解析します。 |
 
-### POP — 点／パーティクル（GPU）  (96)
+</details>
+
+<details markdown="1">
+<summary><b>POP — 点／パーティクル（GPU）</b>（96）</summary>
 
 | ツール | パラメータ数 | 説明 |
 |---|---:|---|
@@ -752,7 +782,10 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 | `tubePOP` | 24 | チューブ状に配置された点を生成します。 |
 | `twistPOP` | 19 | 点にひねり・曲げ・テーパーの変形を適用します。 |
 
-### ユーティリティツール — データプレーン、ドライブレイヤー、コントロールプレーン (35)
+</details>
+
+<details markdown="1">
+<summary><b>ユーティリティツール — データプレーン、ドライブレイヤー、コントロールプレーン</b>（35）</summary>
 
 - **シーンを読む:** `scene_info`、`read_network`、`find_errors`、`inspect`、`top_info`、`probe_optype`、
   `mem`。
@@ -771,6 +804,8 @@ import os; os.environ['TDMCP_REPO']=r'C:/path/to/touchdesigner-bridge-mcp'; exec
 - **デバイス制御（デフォルトで無効、同意ゲート付き）:** `device_send` — 閉じたPJLink Class-1許可リストを
   介してプロジェクターへコマンドを送ります。人間が明示的に`allow_device_control`を有効化しない限りオフです。
 - **メンテナンス:** `dev_reload`。
+
+</details>
 
 ---
 
@@ -939,6 +974,9 @@ TouchDesignerの仕事はコンテンツ制作であり、実際のサーフェ�
 
 ## 設定
 
+<details markdown="1">
+<summary><b>設定項目と環境変数</b></summary>
+
 大半の設定はGUIで行われ、`~/.touchdesigner-bridge-mcp/arm.json`（両プロセスが呼び出しごとに新鮮に読み取る単一のファイル）へ書き込まれます。環境変数が必要なのはMCPクライアント設定だけです。
 
 | 設定 | 場所 | 説明 |
@@ -952,6 +990,8 @@ TouchDesignerの仕事はコンテンツ制作であり、実際のサーフェ�
 | `min_action_interval_ms` | `arm.json` | 破壊的な呼び出しのスロットルです。 |
 
 素の再アームは、同意フラグと作業ディレクトリを**保持**します — ジェイル（制限）を黙ってリセットしたり、レーンを反転させたりすることは決してありません。
+
+</details>
 
 ---
 
@@ -1044,6 +1084,9 @@ TouchDesigner自身の組み込み`td`モジュールのみを使い、出荷さ
 
 ## 開発とテスト
 
+<details markdown="1">
+<summary><b>テストの方法</b></summary>
+
 エグゼキューターのテストにはTouchDesignerライセンスは**不要**です — 偽のTDシーン
 （`td_executor/tests/_tdmock.py`）に対して実行されます — なので、セキュリティ不変条件はどんなマシンでも証明できます。変更をオープンする前に、4つのチェックすべてを実行してください:
 
@@ -1070,6 +1113,8 @@ python scripts/gen_integrity_manifest.py --check    # CI mode: nonzero if stale
 ```
 
 完全なビルド／テスト／アームのループと、リロードのライフサイクルについては[CONTRIBUTING.md](CONTRIBUTING.md)を参照してください。
+
+</details>
 
 ---
 
