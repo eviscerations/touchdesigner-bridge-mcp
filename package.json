@@ -1,0 +1,12 @@
+{
+  "name": "touchdesigner-bridge-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TouchDesigner MCP server with 544 tools. Drives TouchDesigner from Claude Desktop.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "homepage": "https://github.com/eviscerations/touchdesigner-bridge-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eviscerations/touchdesigner-bridge-mcp.git"
+  }
+}

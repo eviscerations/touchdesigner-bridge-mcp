@@ -1,5 +1,7 @@
 # touchdesigner-bridge-mcp
 
+[![CI](https://github.com/eviscerations/touchdesigner-bridge-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/eviscerations/touchdesigner-bridge-mcp/actions/workflows/ci.yml)
+
 **AIチャットからTouchDesignerを操作 — プロジェクションマッピングコンテンツを構築するための、セキュリティ最優先の*データ専用*コントロールサーフェスであり、任意コードの経路は一切ありません。**
 
 [ウェブサイト](https://shashin.studio/ja/touchdesigner-bridge/) · [Quickstart](#quickstart) · [使い方](docs/HOWTO.ja.md) · [全544ツール](#利用可能なツール) · [English](README.md)

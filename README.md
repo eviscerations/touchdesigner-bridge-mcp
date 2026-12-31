@@ -1,5 +1,7 @@
 # touchdesigner-bridge-mcp
 
+[![CI](https://github.com/eviscerations/touchdesigner-bridge-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/eviscerations/touchdesigner-bridge-mcp/actions/workflows/ci.yml)
+
 **Drive TouchDesigner from an AI chat — a security-first, *data-only* control surface for building projection-mapping content, with no arbitrary-code path.**
 
 [Website](https://shashin.studio/touchdesigner-bridge/) · [Quickstart](#quickstart) · [How-to](docs/HOWTO.md) · [All 544 tools](#available-tools) · [日本語](README.ja.md)
